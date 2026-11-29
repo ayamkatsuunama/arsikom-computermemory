@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Memori Komputer ✦ Computer Memory</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cr:#fdf3e7;--bl:#d6e4ea;--pk:#f4a9c8;--pd:#ec6aa5;--bg:#8b3a45;--sk:#dbe8f7;--mn:#bfe3cf;--cd:#fff9f2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font:16px/1.7 'Quicksand',system-ui,sans-serif;color:var(--bg);background:var(--cr);overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.15;margin:.2em 0}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem)}h3{font-size:1.3rem}
+p{margin:.5em 0}ul{padding-left:1.2em;margin:.4em 0}li{margin:.2em 0}
+section{padding:110px 6vw 80px;position:relative}
+.wrap{max-width:1000px;margin:auto}
+.ctr{text-align:center}
+.cd{background:var(--cd);border-radius:28px;padding:24px;border:2px solid rgba(139,58,69,.12);box-shadow:0 10px 30px -14px rgba(139,58,69,.35)}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+/* nav pill */
+header{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(920px,92vw);display:flex;justify-content:space-between;align-items:center;padding:14px 28px;border-radius:99px;background:rgba(253,243,231,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(139,58,69,.15);transition:all .45s cubic-bezier(.3,.9,.3,1);z-index:50}
+header.sm{width:min(580px,88vw);padding:6px 20px;background:rgba(253,243,231,.7);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 12px 30px -12px rgba(139,58,69,.4)}
+.brand{font-family:'Fraunces',serif;font-weight:700;color:var(--bg);text-decoration:none;font-size:1.1rem}
+header nav a{color:var(--bg);text-decoration:none;font-weight:600;font-size:.9rem;padding:6px 12px;border-radius:99px;transition:.25s}
+header nav a:hover,header nav a.on{background:var(--pk)}
+.tabbar{display:none}
+@media(max-width:760px){
+ header nav{display:none}header{justify-content:center}
+ .tabbar{display:flex;position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:92vw;max-width:440px;justify-content:space-around;padding:8px 6px;border-radius:99px;background:rgba(253,243,231,.7);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(139,58,69,.18);box-shadow:0 12px 30px -10px rgba(139,58,69,.45);z-index:50}
+ .tabbar a{display:flex;flex-direction:column;align-items:center;font-size:.68rem;font-weight:700;color:var(--bg);text-decoration:none;padding:6px 10px;border-radius:99px;transition:.3s;line-height:1.2}
+ .tabbar a b{font-size:1.15rem}
+ .tabbar a.on{background:var(--pk);transform:translateY(-4px)}
+ body{padding-bottom:96px}
+}
+/* hero */
+#home{min-height:100vh;display:flex;align-items:center;background:repeating-conic-gradient(#d6e4ea 0 25%,#fdf3e7 0 50%) 0 0/84px 84px;overflow:hidden}
+#home h1{font-size:clamp(2.6rem,8vw,5.2rem)}
+.sub{font-size:1.15rem;max-width:520px;margin:12px auto 22px}
+.btn{font:700 1rem 'Quicksand',sans-serif;background:var(--bg);color:#fff9f2;border:0;border-radius:99px;padding:12px 28px;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .2s}
+.btn:active{transform:scale(.9)}
+.btn.alt{background:var(--pk);color:var(--bg)}
+.dc{position:absolute;pointer-events:none;animation:fl 5s ease-in-out infinite;user-select:none}
+@keyframes fl{50%{transform:translateY(-14px) rotate(14deg)}}
+.id{display:inline-block;margin-top:34px;background:#fff;border:2px dashed var(--pd);border-radius:20px;padding:14px 22px;text-align:left;transform:rotate(-3deg);box-shadow:0 14px 28px -14px rgba(139,58,69,.5);transition:transform .3s}
+.id:hover{transform:rotate(2deg) scale(1.05)}
+.id small{display:block;font-weight:700;color:var(--pd)}
+.id div{font-weight:600}
+/* 3D */
+.v3{position:relative;border-radius:28px;background:linear-gradient(160deg,#fff9f2,#dbe8f7);border:2px solid rgba(139,58,69,.12);overflow:hidden}
+.v3 canvas{width:100%;height:320px;display:block;touch-action:pan-y;cursor:grab}
+.v3 .hint{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:.78rem;font-weight:700;opacity:.7;pointer-events:none}
+.v3.no3d canvas{display:none}.v3.no3d::before{content:"Model 3D butuh internet (three.js) ✦";display:block;padding:60px 20px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font:700 .9rem 'Quicksand',sans-serif;border:2px solid var(--bg);background:transparent;color:var(--bg);border-radius:99px;padding:6px 16px;cursor:pointer;transition:.25s}
+.chip.on{background:var(--pk);transform:scale(1.07)}
+.chip:active{transform:scale(.88)}
+.pn{display:none}.pn.on{display:block;animation:pop .5s}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}}
+/* tables */
+.tb{overflow-x:auto;border-radius:20px;margin:14px 0}
+table{border-collapse:separate;border-spacing:0;width:100%;background:var(--cd);min-width:480px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid #f0d9d9;font-size:.92rem}
+th{background:var(--pk)}
+tbody tr:hover{background:#fde8f1}
+.cap{font-weight:700;margin-top:18px}
+/* hierarchy */
+.hr div{margin:6px auto;padding:8px 14px;border-radius:14px;text-align:center;font-weight:700;cursor:pointer;transition:transform .25s}
+.hr div:hover{transform:scale(1.04)}
+.hr small{display:block;font-weight:500}
+/* evolusi */
+#evolusi{background:repeating-conic-gradient(#f4a9c8 0 25%,#f9c4da 0 50%) 0 0/90px 90px}
+details{background:var(--cd);border-radius:22px;margin:12px 0;padding:6px 20px;border:2px solid rgba(139,58,69,.12);transition:.3s}
+details[open]{box-shadow:0 12px 26px -12px rgba(139,58,69,.5);transform:scale(1.015)}
+summary{cursor:pointer;font:600 1.1rem 'Fraunces',serif;padding:12px 0;list-style:none}
+summary::before{content:"✿ ";color:var(--pd)}
+details[open] summary::before{content:"❀ "}
+details>*:not(summary){animation:pop .4s}
+/* bars */
+.bar{height:30px;border-radius:99px;background:var(--pk);transition:width .6s cubic-bezier(.3,.9,.3,1);padding:0 14px;display:flex;align-items:center;font-weight:700;font-size:.85rem;min-width:110px;white-space:nowrap}
+.bar.d{background:var(--pd);color:#fff}
+input[type=range]{width:100%;accent-color:var(--pd)}
+#kes{background:var(--sk)}
+.scl{position:absolute;left:0;right:0;bottom:-21px;height:22px;background:radial-gradient(circle at 22px 0,var(--sk) 21px,transparent 22px) 0 0/44px 22px repeat-x;z-index:2}
+footer{background:var(--pk);position:relative;padding:50px 6vw 40px;text-align:center;margin-top:22px}
+footer::before{content:"";position:absolute;left:0;right:0;top:-21px;height:22px;background:radial-gradient(circle at 22px 22px,var(--pk) 21px,transparent 22px) 0 0/44px 22px repeat-x}
+/* reveal + click stars */
+.rv{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.st{position:fixed;pointer-events:none;z-index:99;font-size:20px;animation:st .9s ease-out forwards}
+@keyframes st{to{transform:translate(var(--x),var(--y)) rotate(200deg) scale(.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="nav"><a class="brand" href="#home">✦ Memori Komputer</a>
+<nav><a href="#apa">Pengertian</a><a href="#jenis">Jenis</a><a href="#evolusi">Evolusi</a><a href="#banding">Banding</a><a href="#kes">Kesimpulan</a></nav></header>
+<nav class="tabbar">
+<a href="#home"><b>🏠</b>Beranda</a><a href="#apa"><b>💡</b>Apa itu</a><a href="#jenis"><b>🧩</b>Jenis</a><a href="#evolusi"><b>⏳</b>Evolusi</a><a href="#banding"><b>⚖️</b>Banding</a></nav>
+
+<section id="home">
+<span class="dc" style="top:16%;left:8%;font-size:46px;color:#ec6aa5">★</span><span class="dc" style="top:22%;right:9%;font-size:50px">🌸</span>
+<span class="dc" style="bottom:22%;left:12%;font-size:40px;color:#7fa6e8;animation-delay:-2s">✦</span><span class="dc" style="bottom:16%;right:14%;font-size:44px;color:#f2b84b;animation-delay:-1s">✿</span>
+<span class="dc" style="top:56%;left:4%;font-size:30px;animation-delay:-3s">💾</span><span class="dc" style="top:12%;right:30%;font-size:28px;color:#ec6aa5;animation-delay:-4s">✧</span>
+<div class="wrap ctr">
+<h1 class="rv in">Memori Komputer</h1>
+<p class="sub rv in">Tempat komputer menyimpan data dan instruksi. Dari tabung vakum sampai DDR5, semuanya ada di sini.</p>
+<a class="btn rv in" href="#apa">Mulai belajar</a><br>
+<div class="id rv in"><small>Ditulis oleh</small><div>Nama: Elza Arsya Putri</div><div>NIM: 8020250092</div><div>Kelas: 01PT3</div></div>
+</div></section>
+
+<section id="apa"><div class="wrap">
+<h2 class="rv">1. Apa itu memory?</h2>
+<div class="grid g2" style="align-items:center">
+<div class="rv"><p>Memori komputer adalah perangkat keras yang menyimpan data, instruksi, dan informasi yang dibutuhkan komputer saat menjalankan suatu proses.</p>
+<p>Memori bisa menyimpan sementara maupun permanen, tergantung jenisnya. Dengan memori, komputer dapat menjalankan program, mengolah data, dan menyimpan hasilnya.</p>
+<p>Memori sangat penting karena memengaruhi kecepatan dan kemampuan komputer menjalankan berbagai tugas.</p></div>
+<div class="v3 rv"><canvas id="c1"></canvas><div class="hint">✦ geser untuk memutar CPU, klik untuk memantul ✦</div></div></div>
+<div class="grid g3" style="margin-top:26px">
+<div class="cd rv"><h3>⚡ Menyimpan</h3><p>Data dan instruksi ditaruh di memori supaya siap dipakai CPU.</p></div>
+<div class="cd rv"><h3>🔁 Menyuplai CPU</h3><p>CPU mengambil instruksi dari memori, memprosesnya, lalu mengembalikan hasilnya.</p></div>
+<div class="cd rv"><h3>🚀 Menentukan performa</h3><p>Kapasitas dan kecepatan memori memengaruhi seberapa lancar program berjalan.</p></div></div>
+<p class="cap rv">Tambahan: satuan ukuran memori</p>
+<div class="tb rv"><table><thead><tr><th>Satuan</th><th>Nilai</th><th>Contoh</th></tr></thead><tbody>
+<tr><td>1 bit</td><td>0 atau 1</td><td>Unit data terkecil</td></tr>
+<tr><td>1 Byte</td><td>8 bit</td><td>Satu karakter teks</td></tr>
+<tr><td>1 KB</td><td>1.024 Byte</td><td>Dokumen teks pendek</td></tr>
+<tr><td>1 MB</td><td>1.024 KB</td><td>Foto berukuran kecil</td></tr>
+<tr><td>1 GB</td><td>1.024 MB</td><td>Kapasitas RAM umum</td></tr>
+<tr><td>1 TB</td><td>1.024 GB</td><td>Kapasitas HDD/SSD</td></tr></tbody></table></div>
+</div></section>
+
+<section id="jenis" style="background:var(--sk)"><div class="wrap">
+<h2 class="rv">2. Macam-macam memory</h2>
+<p class="rv">Memori dibagi berdasarkan fungsi dan cara penyimpanannya. Pilih jenisnya, lalu coba putar model 3D di sebelahnya.</p>
+<div class="grid g2">
+<div>
+<div class="chips rv"><button class="chip on" data-p="p1">Memori utama</button><button class="chip" data-p="p2">Cache</button><button class="chip" data-p="p3">Sekunder</button><button class="chip" data-p="p4">Virtual</button></div>
+<div class="cd pn on" id="p1"><h3>A. Memori utama (Main Memory)</h3><p>Menyimpan data dan instruksi yang sedang dibutuhkan CPU.</p>
+<p><b>1. RAM (Random Access Memory)</b>: memori sementara untuk data dan program yang sedang berjalan. Bersifat <i>volatile</i>, data hilang saat komputer mati.</p>
+<p><b>2. ROM (Read Only Memory)</b>: menyimpan instruksi penting untuk proses awal komputer. Bersifat <i>non-volatile</i>, data tetap ada saat komputer mati.</p>
+<div class="tb"><table><thead><tr><th>Aspek</th><th>RAM</th><th>ROM</th></tr></thead><tbody>
+<tr><td>Sifat</td><td>Volatile</td><td>Non-volatile</td></tr><tr><td>Fungsi</td><td>Data dan program yang berjalan</td><td>Instruksi awal (booting)</td></tr><tr><td>Saat mati</td><td>Data hilang</td><td>Data tetap</td></tr></tbody></table></div></div>
+<div class="cd pn" id="p2"><h3>B. Memori cache (Cache Memory)</h3><p>Memori berkecepatan tinggi di dalam atau dekat prosesor. Menyimpan data dan instruksi yang sering dipakai CPU agar akses lebih cepat.</p>
+<div class="tb"><table><thead><tr><th>Tingkat</th><th>Ciri</th></tr></thead><tbody>
+<tr><td>L1</td><td>Kecil dan paling cepat</td></tr><tr><td>L2</td><td>Lebih besar dari L1, sedikit lebih lambat</td></tr><tr><td>L3</td><td>Umumnya lebih besar, dipakai bersama beberapa inti prosesor</td></tr></tbody></table></div></div>
+<div class="cd pn" id="p3"><h3>C. Memori sekunder (Secondary Memory)</h3><p>Menyimpan data jangka panjang. Data tetap ada walau komputer dimatikan.</p>
+<ul><li><b>HDD</b>: memakai piringan magnetik.</li><li><b>SSD</b>: memakai chip memori flash, umumnya lebih cepat dari HDD.</li><li><b>Flashdisk</b>: penyimpanan portabel berbasis memori flash.</li></ul>
+<div class="tb"><table><thead><tr><th>Aspek</th><th>HDD</th><th>SSD</th></tr></thead><tbody>
+<tr><td>Teknologi</td><td>Piringan magnetik</td><td>Chip memori flash</td></tr><tr><td>Kecepatan akses</td><td>Lebih lambat</td><td>Umumnya lebih cepat</td></tr><tr><td>Bagian bergerak</td><td>Ada (piringan dan lengan baca)</td><td>Tidak ada</td></tr></tbody></table></div></div>
+<div class="cd pn" id="p4"><h3>D. Memori virtual (Virtual Memory)</h3><p>Teknik memakai sebagian ruang HDD atau SSD sebagai tambahan memori ketika RAM tidak cukup.</p><p>Membantu komputer menjalankan lebih banyak program, tetapi lebih lambat daripada RAM.</p></div>
+</div>
+<div class="rv"><div class="v3"><canvas id="c2"></canvas><div class="hint">✦ geser untuk memutar, klik untuk memantul ✦</div></div>
+<div class="chips" style="justify-content:center"><button class="chip on" data-m="ram">RAM</button><button class="chip" data-m="hdd">HDD</button><button class="chip" data-m="ssd">SSD</button></div></div></div>
+
+<p class="cap rv">Tambahan: hierarki memori (klik tiap tingkat)</p>
+<div class="hr rv" id="hr">
+<div style="width:46%;background:#ec6aa5;color:#fff" data-t="Register di dalam CPU: paling cepat, kapasitas paling kecil.">Register<small>tercepat</small></div>
+<div style="width:62%;background:#f4a9c8" data-t="Cache L1/L2/L3: cepat dan kecil, menyimpan data yang sering dipakai.">Cache</div>
+<div style="width:80%;background:#bfe3cf" data-t="RAM: ukuran sedang, menyimpan program yang sedang berjalan.">RAM</div>
+<div style="width:100%;background:#fff9f2" data-t="SSD/HDD: paling besar dan permanen, tetapi paling lambat.">SSD / HDD<small>terbesar</small></div></div>
+<p class="ctr rv" id="hrt" style="font-weight:700">Semakin ke atas semakin cepat, semakin ke bawah semakin besar.</p>
+<div class="scl"></div></div></section>
+
+<section id="evolusi"><div class="wrap">
+<div class="cd rv" style="margin-bottom:24px"><h2>3. Evolusi memori dari generasi ke generasi</h2><p>Memori berkembang dari penyimpanan sederhana menjadi memori modern yang cepat dan berkapasitas besar. Klik tiap generasi untuk membukanya.</p></div>
+<details class="rv" open><summary>Generasi pertama: tabung dan drum magnetik</summary><p>Memakai tabung vakum, drum magnetik, dan magnetic core memory.</p><ul><li>Kapasitas sangat kecil.</li><li>Ukuran perangkat besar.</li><li>Kecepatan akses rendah dibanding memori modern.</li></ul></details>
+<details class="rv"><summary>Generasi kedua: berbasis transistor</summary><p>Transistor menggantikan tabung vakum sehingga komputer lebih kecil dan efisien. Memori berbasis semikonduktor mulai berkembang dan menjadi dasar memori modern.</p></details>
+<details class="rv"><summary>Generasi ketiga: memori semikonduktor</summary><p>RAM berbasis SRAM dan DRAM mulai banyak dipakai.</p><ul><li>SRAM: sangat cepat, dipakai pada cache.</li><li>DRAM: kapasitas lebih besar dan lebih murah, dipakai sebagai memori utama.</li></ul></details>
+<details class="rv"><summary>Generasi keempat: SDRAM dan DDR SDRAM</summary><p>SDRAM bekerja mengikuti clock sistem. Lalu muncul DDR SDRAM yang mentransfer data dua kali per siklus clock, berkembang menjadi DDR2, DDR3, DDR4, dan DDR5.</p></details>
+<details class="rv"><summary>Generasi modern: DDR dan memori berkecepatan tinggi</summary><p>Kapasitas makin besar, transfer makin cepat, konsumsi daya makin efisien. Contohnya DDR5 pada komputer modern, GDDR pada kartu grafis, dan HBM untuk kebutuhan bandwidth sangat tinggi.</p></details>
+<p class="cap rv" style="margin-top:26px">Tambahan: perkembangan versi DDR</p>
+<div class="tb rv"><table><thead><tr><th>Versi</th><th>Kecepatan data</th><th>Tegangan</th></tr></thead><tbody>
+<tr><td>DDR</td><td>200 sampai 400 MT/s</td><td>2,5 V</td></tr><tr><td>DDR2</td><td>400 sampai 1066 MT/s</td><td>1,8 V</td></tr><tr><td>DDR3</td><td>800 sampai 2133 MT/s</td><td>1,5 V</td></tr><tr><td>DDR4</td><td>1600 sampai 3200 MT/s</td><td>1,2 V</td></tr><tr><td>DDR5</td><td>mulai 4800 MT/s</td><td>1,1 V</td></tr></tbody></table></div>
+</div></section>
+
+<section id="banding"><div class="wrap">
+<h2 class="rv">4. EDO RAM, SDRAM, dan DDR SDRAM</h2>
+<p class="rv">Ketiganya pernah dipakai dalam perkembangan komputer, dengan cara kerja dan kecepatan transfer yang berbeda.</p>
+<div class="grid g3">
+<div class="cd rv"><h3>🌼 EDO RAM</h3><p>Pengembangan FPM DRAM. Mempertahankan data keluaran lebih lama, sehingga pembacaan berikutnya bisa dimulai sebelum yang sebelumnya selesai.</p><ul><li>Lebih cepat dari FPM DRAM.</li><li>Umum di komputer era 1990-an.</li><li>Transfer jauh di bawah SDRAM dan DDR.</li></ul></div>
+<div class="cd rv"><h3>⭐ SDRAM</h3><p>Bekerja sinkron dengan clock sistem, mendukung pipelining.</p><ul><li>Lebih cepat dari EDO RAM.</li><li>Waktu akses lebih teratur.</li><li>Satu transfer per siklus clock.</li><li>Dipakai akhir 1990-an sampai awal 2000-an.</li></ul></div>
+<div class="cd rv"><h3>🌸 DDR SDRAM</h3><p>Pengembangan SDRAM yang mentransfer data saat sinyal clock naik dan turun, jadi dua kali per siklus.</p><ul><li>Bandwidth lebih tinggi pada clock yang sama.</li><li>Efisien untuk transfer data besar.</li><li>Berkembang jadi DDR2 sampai DDR5.</li></ul></div></div>
+<p class="cap rv">Tabel perbandingan</p>
+<div class="tb rv"><table><thead><tr><th>Aspek</th><th>EDO RAM</th><th>SDRAM</th><th>DDR SDRAM</th></tr></thead><tbody>
+<tr><td>Cara kerja</td><td>Mempertahankan data keluaran lebih lama</td><td>Sinkron dengan clock</td><td>Sinkron dengan clock</td></tr>
+<tr><td>Transfer data</td><td>Tanpa mekanisme DDR</td><td>1 kali per siklus</td><td>2 kali per siklus</td></tr>
+<tr><td>Kecepatan</td><td>Relatif rendah</td><td>Lebih cepat dari EDO</td><td>Lebih cepat dari SDRAM pada clock sama</td></tr>
+<tr><td>Bandwidth</td><td>Rendah</td><td>Lebih tinggi dari EDO</td><td>Sekitar 2x SDRAM pada clock sama</td></tr>
+<tr><td>Penggunaan</td><td>Komputer lama</td><td>Komputer akhir 1990-an</td><td>Komputer generasi lebih baru</td></tr></tbody></table></div>
+<p class="cap rv">Contoh kinerja (bus memori 64-bit atau 8 byte)</p>
+<div class="tb rv"><table><thead><tr><th>Jenis memori</th><th>Kecepatan</th><th>Bandwidth teoritis</th></tr></thead><tbody>
+<tr><td>SDRAM PC100</td><td>100 MT/s</td><td>800 MB/s</td></tr><tr><td>DDR-200</td><td>200 MT/s</td><td>1.600 MB/s</td></tr></tbody></table></div>
+<div class="cd rv"><h3>🎛️ Coba hitung sendiri</h3><p>Geser clock memori. Bandwidth = kecepatan transfer × 8 byte.</p>
+<input type="range" id="clk" min="100" max="800" step="100" value="100"><p><b id="clkv"></b></p>
+<div class="bar" id="b1"></div><div style="height:8px"></div><div class="bar d" id="b2"></div></div>
+<p class="rv">Angka di atas adalah bandwidth teoritis. Kinerja sebenarnya dipengaruhi latensi, jenis prosesor, konfigurasi memori, dan sistem komputer yang dipakai.</p>
+</div></section>
+
+<section id="kes"><div class="wrap">
+<div class="cd rv"><h2>Kesimpulan</h2>
+<p>Memori adalah bagian penting sistem komputer yang menyimpan data dan instruksi agar bisa diproses CPU. Jenisnya meliputi RAM, ROM, cache, memori sekunder, dan memori virtual.</p>
+<p>Dari generasi ke generasi, memori makin besar, cepat, dan efisien. DDR SDRAM unggul karena mentransfer data dua kali per siklus clock, sehingga bandwidth-nya lebih tinggi daripada SDRAM pada clock yang sama.</p>
+<p><b>Tambahan: tips memilih RAM</b></p>
+<ul><li>Pastikan tipe DDR cocok dengan motherboard.</li><li>Perhatikan kapasitas (GB) dan kecepatan (MT/s).</li><li>Dua modul yang sepasang (dual channel) umumnya memberi bandwidth lebih baik.</li></ul></div>
+</div><div class="scl"></div></section>
+
+<footer><div class="id" style="margin:0 0 14px"><small>Ditulis oleh</small><div>Nama: Elza Arsya Putri</div><div>NIM: 8020250092</div><div>Kelas: 01PT3</div></div>
+<p>✦ Memori Komputer ✿ ★</p></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* header shrink */
+const nav=$('#nav');const sc=()=>nav.classList.toggle('sm',scrollY>40);addEventListener('scroll',sc,{passive:true});sc();
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*.08+'s';io.observe(el)});
+/* active tab */
+const links=$$('header nav a,.tabbar a');
+$$('section').forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+s.id))}),{threshold:.35}).observe(s));
+/* click stars */
+addEventListener('click',e=>{const a=['✦','★','✿','❀','✧'],c=['#ec6aa5','#7fa6e8','#f2b84b','#8fd3b0'];
+for(let i=0;i<7;i++){const s=document.createElement('span');s.className='st';s.textContent=a[i%5];s.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;color:${c[i%4]};--x:${(Math.random()-.5)*130}px;--y:${-30-Math.random()*90}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),900)}});
+/* chips */
+$$('[data-p]').forEach(b=>b.onclick=()=>{$$('[data-p]').forEach(x=>x.classList.toggle('on',x===b));$$('.pn').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p))});
+$$('#hr div').forEach(d=>d.onclick=()=>$('#hrt').textContent=d.dataset.t);
+/* calculator */
+const clk=$('#clk'),fmt=n=>n.toLocaleString('id-ID');
+function calc(){const c=+clk.value,s=c*8,d=c*2*8;$('#clkv').textContent=`Clock ${c} MHz`;
+$('#b1').style.width=Math.max(s/12800*100,18)+'%';$('#b1').textContent=`SDRAM ${fmt(s)} MB/s`;
+$('#b2').style.width=Math.max(d/12800*100,18)+'%';$('#b2').textContent=`DDR ${fmt(d)} MB/s`}
+clk.oninput=calc;calc();
+/* 3D */
+const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.5,metalness:.15});
+const B=(w,h,d,c,x=0,y=0,z=0)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);return m};
+function view(el,tilt){
+ if(!window.THREE){el.parentNode.classList.add('no3d');return}
+ const r=new THREE.WebGLRenderer({canvas:el,alpha:true,antialias:true}),s=new THREE.Scene(),c=new THREE.PerspectiveCamera(40,1,.1,100);
+ c.position.set(0,2.4,7);c.lookAt(0,0,0);s.add(new THREE.AmbientLight(0xffffff,.85));
+ const d=new THREE.DirectionalLight(0xffffff,.9);d.position.set(3,5,4);s.add(d);
+ const g=new THREE.Group();g.rotation.x=tilt;s.add(g);let cur,drag=0,lx=0,ly=0,vis=0,pulse=0;
+ el.addEventListener('pointerdown',e=>{drag=1;lx=e.clientX;ly=e.clientY;pulse=1;el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(!drag)return;g.rotation.y+=(e.clientX-lx)*.012;g.rotation.x+=(e.clientY-ly)*.012;lx=e.clientX;ly=e.clientY});
+ ['pointerup','pointercancel'].forEach(t=>el.addEventListener(t,()=>drag=0));
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(el);
+ const size=()=>{const w=el.clientWidth,h=el.clientHeight;r.setSize(w,h,false);c.aspect=w/h;c.updateProjectionMatrix()};
+ addEventListener('resize',size);size();
+ (function loop(){requestAnimationFrame(loop);if(!vis)return;if(!drag)g.rotation.y+=.007;pulse*=.9;g.scale.setScalar(1+pulse*.15);if(cur&&cur.userData.tick)cur.userData.tick();r.render(s,c)})();
+ return f=>{if(cur)g.remove(cur);cur=f();g.add(cur)}}
+const cpu=()=>{const g=new THREE.Group();g.add(B(2.6,.2,2.6,0xf4a9c8),B(1.8,.14,1.8,0xe9e6f2,0,.17,0),B(1,.05,1,0xec6aa5,0,.27,0));
+for(let i=0;i<7;i++)for(let j=0;j<7;j++)g.add(B(.12,.1,.12,0xe8c46a,-1.05+i*.35,-.15,-1.05+j*.35));
+const o=[0x8fd3b0,0x9bb8ee,0xffd36e].map(c=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.14,16,16),M(c));g.add(m);return m});let t=0;
+g.userData.tick=()=>{t+=.03;o.forEach((m,k)=>{const a=t+k*2.1,R=1.7+k*.25;m.position.set(Math.cos(a)*R,.5+Math.sin(a*2)*.2,Math.sin(a)*R)})};return g};
+const ram=()=>{const g=new THREE.Group();g.add(B(4.2,1.2,.1,0xa9e0c4),B(4.1,.15,.12,0xe8c46a,0,-.55,0),B(.9,.3,.12,0xec6aa5,1.4,.45,-.02));
+for(let i=0;i<8;i++)g.add(B(.38,.5,.12,0x4a3a4e,-1.65+i*.47,.05,.05));return g};
+const hdd=()=>{const g=new THREE.Group();g.add(B(2.8,.2,2.8,0xdcd6e6));const d=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,.06,40),M(0xf2f0f8));d.position.y=.15;g.add(d);
+const h=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.1,24),M(0xec6aa5));h.position.y=.2;g.add(h);
+const a=new THREE.Group();a.position.set(1.1,.22,1.0);a.add(B(1.3,.05,.12,0xec6aa5,-.65,0,0));g.add(a);let t=0;
+g.userData.tick=()=>{t+=.03;d.rotation.y+=.08;a.rotation.y=2.4+Math.sin(t)*.35};return g};
+const ssd=()=>{const g=new THREE.Group();g.add(B(2.8,.16,1.6,0x9bb8ee),B(.5,.1,1.2,0xe8c46a,-1.5,0,0));
+[-.5,.45,1.1].forEach(x=>g.add(B(.6,.07,.55,0x4a3a4e,x,.11,0)));g.add(B(.6,.07,.3,0xec6aa5,-.1,.1,.55));return g};
+const v1=view($('#c1'),.45);if(v1)v1(cpu);
+const v2=view($('#c2'),.4);if(v2){v2(ram);const T={ram,hdd,ssd};$$('[data-m]').forEach(b=>b.onclick=()=>{$$('[data-m]').forEach(x=>x.classList.toggle('on',x===b));v2(T[b.dataset.m])})}
+</script>
+</body>
+</html>
